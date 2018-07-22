@@ -47,7 +47,7 @@ Assign a webtop and a webtop link at minimum for testing.
 
 # Associate iApp Built Policy with HTTP Virtual
 
-![Manual Virtual Server Configuration](virtual_server_manual_configuration.png)
+![Manual Virtual Server Configuration](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/virtual_server_manual_configuration.png)
 
 # Deploy HTTP Applications iApp
 
