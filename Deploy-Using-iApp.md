@@ -31,6 +31,14 @@ And deploy a new instance of it, configured similarly to below,
 
 > ![iApp Settings](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/iapp_instance_settings_example.png)
 
+You should configure the "Advanced Resources Assignment" policy agent and assign what you want to achieve via the policy. By default it's not configured to assign anything.
+
+> ![Advanced Resources Assignment Not Configured](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/iapp_policy_assign_resources_1.png)
+
+Assign a webtop and a webtop link at minimum for testing.
+
+> ![Advanced Resources Assignment Not Configured](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/iapp_policy_assign_resources_2.png)
+
 # Resulting iApp
 
 > ![iApp Policy](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/iapp_instance_resulting_policy.png)
@@ -39,11 +47,11 @@ And deploy a new instance of it, configured similarly to below,
 
 # Associate iApp Built Policy with HTTP Virtual
 
-TBC
+![Manual Virtual Server Configuration](virtual_server_manual_configuration.png)
 
 # Deploy HTTP Applications iApp
 
-TBC
+> ![F5 HTTP Applications iApp Configuration](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/f5_http_applications_iapp.png)
 
 # So what does this actually look like ?
 
