@@ -33,9 +33,9 @@ And deploy a new instance of it, configured similarly to below,
 
 # Resulting iApp
 
-> ![iApp Instance](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/iapp_instance_resulting_policy.png)
+> ![iApp Policy](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/iapp_instance_resulting_policy.png)
 
-> ![iApp Instance](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/iapp_instance_resulting_policy_flow.png)
+> ![iApp Policy Flow](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/iapp_instance_resulting_policy_flow.png)
 
 # Associate iApp Built Policy with HTTP Virtual
 
@@ -44,3 +44,25 @@ TBC
 # Deploy HTTP Applications iApp
 
 TBC
+
+# So what does this actually look like ?
+
+As soon as the client browser hits the APM virtual server, it will receive a response setting the standard APM cookies, and receive a redirect to the Auth0 authorization page.
+
+> ![Webtop Login Screen 1](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/apm_native_app_screen_1a.png)
+
+If the client browser has already logged into Auth0 previously, e.g. cookies still in browser cache, their username may be pre-filled and no password may be required.
+
+> ![Webtop Login Screen 1](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/apm_native_app_screen_1b.png)
+
+If you've configured Auth0 with rules, using social login or another connection to complete authentication, Auth0 will send the client browser through that process. I'm using Duo as below.
+
+> ![Webtop Login Screen 1](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/apm_native_app_screen_2.png)
+
+If you pass Auth0 and everything else the client browser is redirected to APM with an access token, the rest of the policy runs and if you've assigned a webtop and resources you'll get a webtop. If you've assigned a static pool you'll get the content from the pool.
+
+> ![Webtop Login Screen 1](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/apm_native_app_screen_3.png)
+
+Logout is the normal APM process at this point. To trigger logout on Auth0 you need to customise further to send the client to the Auth0 logout endpoint, e.g. read up on this here: [Auth0 Logout](https://auth0.com/docs/logout)
+
+> ![Webtop Login Screen 1](https://github.com/colin-stubbs/f5-bigip-auth0-integration/raw/master/screenshots/apm_native_app_screen_4.png)
